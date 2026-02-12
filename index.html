@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .timestamp {
+            opacity: 0.8;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .metric:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-label {
+            font-weight: 500;
+        }
+        
+        .metric-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 0.3s ease;
+        }
+        
+        .agent {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .agent-name {
+            font-weight: 500;
+        }
+        
+        .agent-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4CAF50;
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px rgba(76, 175, 80, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(76, 175, 80, 0.5); }
+        }
+        
+        .project {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .project-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+        
+        .project-details h3 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+        }
+        
+        .project-status {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .last-updated {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 MISSION CONTROL</h1>
+        <div class="timestamp" id="timestamp"></div>
+    </div>
+    
+    <div class="dashboard-grid">
+        <!-- Business Metrics Card -->
+        <div class="card">
+            <h2>📊 Business Metrics</h2>
+            
+            <div class="metric">
+                <div>
+                    <div class="metric-label">🚗 MotorLot</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 16%"></div>
+                    </div>
+                </div>
+                <div class="metric-value">80/500 (16%)</div>
+            </div>
+            
+            <div class="metric">
+                <div>
+                    <div class="metric-label">🏢 Grandview Street</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 6.7%"></div>
+                    </div>
+                </div>
+                <div class="metric-value">2/30 (6.7%)</div>
+            </div>
+            
+            <div class="metric">
+                <div class="metric-label">💰 Monthly Revenue</div>
+                <div class="metric-value">$8,000</div>
+            </div>
+            
+            <div class="metric">
+                <div class="metric-label">💹 Trading ROI</div>
+                <div class="metric-value">1.64%</div>
+            </div>
+        </div>
+        
+        <!-- Agent Squad Card -->
+        <div class="card">
+            <h2>🤖 Agent Squad</h2>
+            
+            <div class="agent">
+                <div class="agent-name">Business Development</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>:00, :15, :30, :45</span>
+                </div>
+            </div>
+            
+            <div class="agent">
+                <div class="agent-name">Product Manager</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>:02, :17, :32, :47</span>
+                </div>
+            </div>
+            
+            <div class="agent">
+                <div class="agent-name">Trading Agent</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>:06, :21, :36, :51 + market</span>
+                </div>
+            </div>
+            
+            <div class="agent">
+                <div class="agent-name">Technical Agent</div>
+                <div class="agent-status">
+                    <div class="status-dot"></div>
+                    <span>:14, :29, :44, :59</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Active Projects Card -->
+        <div class="card">
+            <h2>📋 Active Projects</h2>
+            
+            <div class="project">
+                <div class="project-icon">🚨</div>
+                <div class="project-details">
+                    <h3>$50K Trading System</h3>
+                    <div class="project-status">🔄 Development</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">🔥</div>
+                <div class="project-details">
+                    <h3>vAuto Lite MVP</h3>
+                    <div class="project-status">📋 Planning</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">🔥</div>
+                <div class="project-details">
+                    <h3>LeadScore AI</h3>
+                    <div class="project-status">📋 Concept</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- System Health Card -->
+        <div class="card">
+            <h2>🛡️ System Health</h2>
+            
+            <div class="metric">
+                <div class="metric-label">Mission Control</div>
+                <div class="metric-value" style="color: #4CAF50;">🟢 Operational</div>
+            </div>
+            
+            <div class="metric">
+                <div class="metric-label">Agent Coordination</div>
+                <div class="metric-value" style="color: #4CAF50;">🟢 Active</div>
+            </div>
+            
+            <div class="metric">
+                <div class="metric-label">ClickUp Integration</div>
+                <div class="metric-value" style="color: #4CAF50;">🟢 Connected</div>
+            </div>
+            
+            <div class="metric">
+                <div class="metric-label">Trading System</div>
+                <div class="metric-value" style="color: #FF9800;">🔄 Development</div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="refresh-btn" onclick="location.reload()">🔄 Refresh</button>
+    
+    <div class="last-updated">
+        Last updated: <span id="last-updated"></span>
+    </div>
+    
+    <script>
+        function updateTimestamp() {
+            const now = new Date();
+            const options = {
+                timeZone: 'America/Phoenix',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            
+            const timestamp = now.toLocaleString('en-US', options).replace(/(\d{4})-(\d{2})-(\d{2}), (\d{2}:\d{2}:\d{2})/, '$1-$2-$3 $4 MST');
+            document.getElementById('timestamp').textContent = timestamp;
+            document.getElementById('last-updated').textContent = timestamp;
+        }
+        
+        // Update timestamp immediately and every second
+        updateTimestamp();
+        setInterval(updateTimestamp, 1000);
+        
+        // Auto-refresh every 5 minutes
+        setTimeout(() => location.reload(), 5 * 60 * 1000);
+    </script>
+</body>
+</html>
