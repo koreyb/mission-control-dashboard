@@ -179,6 +179,17 @@
             opacity: 0.7;
             font-size: 0.9rem;
         }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+        }
+        .tag-live { background: #4CAF50; }
+        .tag-dev { background: #FF9800; }
+        .tag-pause { background: #9E9E9E; }
     </style>
 </head>
 <body>
@@ -218,8 +229,8 @@
             </div>
             
             <div class="metric">
-                <div class="metric-label">💹 Trading ROI</div>
-                <div class="metric-value">1.64%</div>
+                <div class="metric-label">💹 Trading ROI (Paper)</div>
+                <div class="metric-value">~20%</div>
             </div>
         </div>
         
@@ -265,26 +276,58 @@
             <h2>📋 Active Projects</h2>
             
             <div class="project">
-                <div class="project-icon">🚨</div>
+                <div class="project-icon">🤖</div>
                 <div class="project-details">
-                    <h3>$50K Trading System</h3>
-                    <div class="project-status">🔄 Development</div>
+                    <h3>Trading System ($50K) <span class="tag tag-dev">DEV</span></h3>
+                    <div class="project-status">Paper trading → Live deployment ready</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">📱</div>
+                <div class="project-details">
+                    <h3>Pool Fence Meta Ads <span class="tag tag-live">LIVE</span></h3>
+                    <div class="project-status">$25/day • Las Vegas • Auto-responder setup</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">🦷</div>
+                <div class="project-details">
+                    <h3>Dental Lead Processor</h3>
+                    <div class="project-status">Production • Hourly sync active</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">📞</div>
+                <div class="project-details">
+                    <h3>Dental Voice Booking (Retell)</h3>
+                    <div class="project-status">95% • Phone validation fix needed</div>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">🧒</div>
+                <div class="project-details">
+                    <h3>Super Flashcards Game</h3>
+                    <div class="project-status">Live: koreyb.github.io/super-flashcards-game/</div>
                 </div>
             </div>
             
             <div class="project">
                 <div class="project-icon">🔥</div>
                 <div class="project-details">
-                    <h3>vAuto Lite MVP</h3>
-                    <div class="project-status">📋 Planning</div>
+                    <h3>vAuto Lite MVP (Manus AI)</h3>
+                    <div class="project-status">Planning</div>
                 </div>
             </div>
             
             <div class="project">
-                <div class="project-icon">🔥</div>
+                <div class="project-icon">🎯</div>
                 <div class="project-details">
                     <h3>LeadScore AI</h3>
-                    <div class="project-status">📋 Concept</div>
+                    <div class="project-status">Concept validation</div>
                 </div>
             </div>
         </div>
@@ -309,8 +352,13 @@
             </div>
             
             <div class="metric">
-                <div class="metric-label">Trading System</div>
-                <div class="metric-value" style="color: #FF9800;">🔄 Development</div>
+                <div class="metric-label">Meta Ads API</div>
+                <div class="metric-value" style="color: #FF9800;">⏳ Advanced Access (1,500 calls)</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Intervals.icu</div>
+                <div class="metric-value" style="color: #FF9800;">⚠️ API key needs refresh</div>
             </div>
         </div>
     </div>
